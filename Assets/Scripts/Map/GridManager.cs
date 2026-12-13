@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -5,7 +6,7 @@ using UnityEngine.Tilemaps;
 
 public class GridManager : MonoBehaviour
 {
-    [SerializeField] private Vector3Int start , end;
+    [SerializeField] public Vector3Int start , basePos;
     [SerializeField] private Tilemap path;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -17,7 +18,11 @@ public class GridManager : MonoBehaviour
     [ContextMenu("Test Neighbours")]
     private void Test()
     {
-        Debug.Log(BFS(start, end));
+        List<Vector3Int> list = BFS(start , basePos);
+        foreach(Vector3Int v in list)
+        {
+            Debug.Log(v+" " + list.IndexOf(v));
+        }
     }
 
     
